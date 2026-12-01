@@ -65,12 +65,16 @@
 
 - **Map**
   - They are **associative containers** that store elements as **key-Value Pairs**
+  - Both `map` and `unordered_map` store **unique keys**
 
   - **Common Operations**:
     - `count(key)`: Check whether **Key** exists - returns `1` if found, otherwise `0`
+    - `size()`:  Returns the total number of **key-value pairs** stored in the `map`
+    - `empty()`: Returns **True** if the map contains **No Elements**, otherwise **false**
+    - `clear()`: **Removes All Elements** from the `map`, leaving it **empty**
 
-  - There are two main types:
-    - **map** - `map<key, value>`
+  - **There Are Two Main Types**:
+    - **Map** - `map<key, value>`
       - **Header**: `<map>`
       - Stores **key-Value Pairs** sorted by **key** - ascending by **Default**
       - Searching, inserting and removing **Elements** have `O(log n)` _time complexity_
@@ -81,7 +85,7 @@
       A["A=10"] B["B=20"] C["C=30"] D["D=40"]
     ```
 
-    - **unordered_map** : `unordered_map<key, value>`
+    - **Unordered Map** : `unordered_map<key, value>`
       - **Header**: `<unordered_map>`
       - Stores **key-Value Pairs** without any guaranteed order, using a **Hash Table**
       - Searching, inserting and removing elements have `O(1)` _average complexity_ and `O(n)` _worst-case complexity_

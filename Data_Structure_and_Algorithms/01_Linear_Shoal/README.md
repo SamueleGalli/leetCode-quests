@@ -8,7 +8,7 @@
   - Available operations:
     - `push_back(value)`: Insert an element at the **End** of the `vector` - _amortized Time Complexity_: `O(1)`
     - `pop_back()`: Remove the **Last Element** of the vector - _Time Complexity_ `O(1)`
-    - `insert(v.begin() + pos, value)`: Insert an **Element** at a specific position - _Time Complexity_: `O(n)`
+    - `insert(v.begin() + pos, value)`: Insert an **Element Before** the **Specified Position** - _Time Complexity_: `O(n)`
     - `erase(v.begin() + pos)`: Removes the element at a **Specific Position** or a **Interval Of Elements** using `v.erase(v.begin() + start, v.begin() + end)` - _Time Complexity_: `O(n)`
     - `back()`: Accesses the **Last Element** of the vector - time _complexity_: `O(1)`
 
@@ -116,15 +116,19 @@ block-beta
 
 ### Basic Function
 
-| **FUNCTION**  |     **LIBRARY**      | **DEFINITION**                                                                                                              |
-| :-----------: | :------------------: | :-------------------------------------------------------------------------------------------------------------------------- |
-| `stoi(value)` |      `<string>`      | Convert a **String** to a **Integer**                                                                                       |
-|   `size()`    |        `None`        | Returns the number of elements contained in a **Container** or the number of characters in a **String**                     |
-|   `empty()`   |        `None`        | Checks whether a **Container** or **String** has no `elements or characters` and returns `true` if empty, otherwise `false` |
-| `abs(value)`  | `<iostream> <cmath>` | Return the **Absolute Value** of a number - `<cmath>` for floating-point types                                              |
-|  `v.begin()`  |        `None`        | Return an **Iterator** tp the **First Element**                                                                             |
-|   `v.end()`   |        `None`        | Return an **Iterator** to the position **After** the **Last Element**                                                       |
+|        **FUNCTION**        |     **LIBRARY**      | **DEFINITION**                                                                                                              |
+| :------------------------: | :------------------: | :-------------------------------------------------------------------------------------------------------------------------- |
+|       `stoi(value)`        |      `<string>`      | Convert a **String** to a **Integer**                                                                                       |
+|          `size()`          |        `None`        | Returns the number of elements contained in a **Container** or the number of characters in a **String**                     |
+|         `empty()`          |        `None`        | Checks whether a **Container** or **String** has no `elements or characters` and returns `true` if empty, otherwise `false` |
+|        `abs(value)`        | `<iostream> <cmath>` | Return the **Absolute Value** of a number - `<cmath>` for floating-point types                                              |
+|        `v.begin()`         |        `None`        | Return an **Iterator** tp the **First Element**                                                                             |
+|         `v.end()`          |        `None`        | Return an **Iterator** to the position **After** the **Last Element**                                                       |
+| `static_cast<type>(value)` |        `None`        | Explicitly converts a **Value** from one type to **Another**                                                                |
 
 #### Extra
 
-`static_cast<type>(value)`: Explicitly converts a **Value** from one type to **Another**
+- **Iterator** - `container::iterator`
+  - **Header** : `None`
+  - An **Object** that represents a **Position** within a **Container**
+  - Allows **Accessing** and **Traversing Elements** without **Needing** to know how they are **Internally Stored OrOrganized**
