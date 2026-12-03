@@ -68,7 +68,7 @@
 
 ---
 
-- **Inheritance**:
+- **Inheritance**
   - Allows a **Derived Class** to inherit **Members** and **Functions** from a **Base Class**, enabling **Code Reuse** and **Specialization**
 
   - **Related Concepts**:

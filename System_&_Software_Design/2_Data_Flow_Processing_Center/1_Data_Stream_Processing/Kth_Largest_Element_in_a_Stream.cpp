@@ -56,6 +56,7 @@ using namespace std;
 
 class KthLargest
 {
+private:
     size_t kth = 0;
     priority_queue<int, vector<int>, greater<int>> kth_element;
 
@@ -63,7 +64,7 @@ public:
     KthLargest(int k, vector<int> &nums)
     {
         kth = static_cast<size_t>(k);
-        for (size_t i = 0;i < nums.size();i++)
+        for (size_t i = 0; i < nums.size(); i++)
         {
             kth_element.push(nums[i]);
         }
@@ -87,11 +88,11 @@ public:
     }
 };
 
-/**
- * Your KthLargest object will be instantiated and called as such:
- * KthLargest* obj = new KthLargest(k, nums);
- * int param_1 = obj->add(val);
- */
+/*
+    Your KthLargest object will be instantiated and called as such:
+    KthLargest* obj = new KthLargest(k, nums);
+    int param_1 = obj->add(val);
+*/
 
 int main()
 {

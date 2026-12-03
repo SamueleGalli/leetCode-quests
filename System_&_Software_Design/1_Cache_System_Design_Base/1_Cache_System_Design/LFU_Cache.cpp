@@ -81,6 +81,7 @@ public:
 
 class LFUCache
 {
+private:
     unordered_map<int, Data> LFU;
     unordered_map<int, list<int>> counter_key;
     size_t map_capacity = 0;
@@ -167,30 +168,30 @@ public:
 int main()
 {
     LFUCache *obj = new LFUCache(2);
-    obj->put(1, 1);                         // cache=[1,_], cnt(1)=1
-    obj->put(2, 2);                         // cache=[2,1], cnt(2)=1, cnt(1)=1
+    obj->put(1, 1); // cache=[1,_], cnt(1)=1
+    obj->put(2, 2); // cache=[2,1], cnt(2)=1, cnt(1)=1
 
-    int param_1 = obj->get(1);               // return 1
+    int param_1 = obj->get(1); // return 1
     cout << "param_1 = " << param_1 << endl;
-                                            // cache=[1,2], cnt(2)=1, cnt(1)=2
-    obj->put(3, 3);                         // 2 is the LFU key because cnt(2)=1 is the smallest, invalidate 2.
-                                            // cache=[3,1], cnt(3)=1, cnt(1)=2
-    int param_2 = obj->get(2);               // return -1 (not found)
+    // cache=[1,2], cnt(2)=1, cnt(1)=2
+    obj->put(3, 3);            // 2 is the LFU key because cnt(2)=1 is the smallest, invalidate 2.
+                               // cache=[3,1], cnt(3)=1, cnt(1)=2
+    int param_2 = obj->get(2); // return -1 (not found)
     cout << "param_2 = " << param_2 << endl;
 
-    int param_3 = obj->get(3);               // return 3
+    int param_3 = obj->get(3); // return 3
     cout << "param_3 = " << param_3 << endl;
-                                            // cache=[3,1], cnt(3)=2, cnt(1)=2
-    obj->put(4, 4);                         // Both 1 and 3 have the same cnt, but 1 is LRU, invalidate 1.
-                                            // cache=[4,3], cnt(4)=1, cnt(3)=2
-    int param_4 = obj->get(1);               // return -1 (not found)
+    // cache=[3,1], cnt(3)=2, cnt(1)=2
+    obj->put(4, 4);            // Both 1 and 3 have the same cnt, but 1 is LRU, invalidate 1.
+                               // cache=[4,3], cnt(4)=1, cnt(3)=2
+    int param_4 = obj->get(1); // return -1 (not found)
     cout << "param_4 = " << param_4 << endl;
-    
-    int param_5 = obj->get(3);               // return 3
-                                            // cache=[3,4], cnt(4)=1, cnt(3)=3
+
+    int param_5 = obj->get(3); // return 3
+                               // cache=[3,4], cnt(4)=1, cnt(3)=3
     cout << "param_5 = " << param_5 << endl;
-    int param_6 = obj->get(4);               // return 4
-                                            // cache=[4,3], cnt(4)=2, cnt(3)=3
+    int param_6 = obj->get(4); // return 4
+                               // cache=[4,3], cnt(4)=2, cnt(3)=3
     cout << "param_6 = " << param_6 << endl;
 
     delete (obj);

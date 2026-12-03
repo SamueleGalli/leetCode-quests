@@ -4,18 +4,19 @@ In this **Section**, I implemented classic **Cache Eviction Policies** using **M
 
 **The Policies I Explored Are**:
 
-- `LFU` - **Least Frequently Used**:
+- `LFU` - **Least Frequently Used**
   - **Tracks** the **Number of Accesses** for each `cache` entry using an **Access Counter**
   - When the `cache` reaches its **Maximum Capacity**, **Evicts** the **Element** with the **Lowest Access Frequency**
 
-- `LRU` - **Least Recently Used**:
+- `LRU` - **Least Recently Used**
   - **Tracks** the **Recency of Accesses** by maintaining the **Usage Order** of `cache` **Entries**
   - When the `cache` reaches its **Maximum Capacity**, evicts the element that was **Accessed Least Recently**.
 
 ## Structure Ued
 
-- **Doubly Linked List\*** - `list<type>`
+- **Doubly Linked List** - `list<type>`
   - **Header**: `<list>`
+  - See [Lists](../../Data_Structure_and_Algorithms/03_Association_Slope/README.md) for a **Detailed Explanation**
   - A **Sequence Container** implemented as a **Doubly Linked List**
   - **Automatically Manages Nodes** and their **Connections**
   - **Efficient Insertion** and **Removal** when an `iterator` to the **Position** is **Available**
@@ -39,6 +40,8 @@ In this **Section**, I implemented classic **Cache Eviction Policies** using **M
     - _Removal_: `O(1)` - When an `iterator` to the **Element Is Available**.
 
 ### Useful Map Operation
+
+- See [Maps](../../Data_Structure_and_Algorithms/03_Association_Slope/README.md) for a **Detailed Explanation**
 
 - `try_emplace(key, args...)`: **Inserts** a **New Key** and **Constructs** its **Associated Value** using the **Provided Arguments**, only if the **Key Does Not Already Exist**
 - Returns a `pair<iterator, bool>` **Indicating The Element** and whether **Insertion Occurred**

@@ -7,7 +7,7 @@
 
 ---
 
-- **Counting Sort** - **Merge Sort** - **Quickselect**:
+- **Counting Sort** - **Merge Sort** - **Quickselect**
   - **Header**: `None`
 
   - **Counting Sort** - `sort`:

@@ -58,6 +58,7 @@ protected:
 
 class LRUCache
 {
+private:
     unordered_map<int, List *> LRU;
     List *head = nullptr;
     List *tail = nullptr;
@@ -185,7 +186,7 @@ public:
 int main()
 {
     LRUCache *obj = new LRUCache(2);
-    
+
     obj->put(1, 1); // cache is {1=1}
     obj->put(2, 2); // cache is {1=1, 2=2}
 
@@ -197,7 +198,7 @@ int main()
     int param_2 = obj->get(2);
     cout << "param_2 = " << param_2 << endl; // returns -1 (not found)
 
-    obj->put(4, 4);                          // LRU key was 1, evicts key 1, cache is {4=4, 3=3}
+    obj->put(4, 4); // LRU key was 1, evicts key 1, cache is {4=4, 3=3}
 
     int param_3 = obj->get(1);
     cout << "param_3 = " << param_3 << endl; // returns -1 (not found)

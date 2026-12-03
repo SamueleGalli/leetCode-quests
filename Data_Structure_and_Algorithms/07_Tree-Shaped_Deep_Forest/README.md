@@ -34,8 +34,8 @@
 
 ---
 
-- A **Binary Tree** can have **Different Variants** and **Tree-Based Data Structures**:
-  - **Binary Search Tree** - `BST`:
+- A **Binary Tree** can have **Different Variants** and **Tree-Based Data Structures**
+  - **Binary Search Tree** - `BST`
     - **Header**: `None`
     - A **Binary Tree** where:
       - All `values` in the **LEFT SUBTREE** are **Smaller** than the **ROOT**, and all `values` in the **RIGHT SUBTREE** are **Greater** than the **ROOT**
@@ -57,7 +57,7 @@
     - _Search / Insertion / Deletion_: `O(log n)` _average_, `O(n)` _worst case_
     - _Space Complexity_: `O(n)` for **Storing** the **Tree**
 
-  - **Segment Tree**:
+  - **Segment Tree**
     - **Header**: `None`
     - A **Binary Tree** that represents **Ranges** of an `array`
     - The **Range** is **Recursively Divided** into **Smaller Ranges** to build the **Tree**
@@ -85,17 +85,17 @@
         K --> O[8]
     ```
 
-  - _Time Complexity_:
-    - _Build_: `O(n)`
-    - _Range Query_: `O(log n)`
-    - _Point Update_: `O(log n)`
-    - _Space Complexity_: `O(n)`
+    - _Time Complexity_:
+      - _Build_: `O(n)`
+      - _Range Query_: `O(log n)`
+      - _Point Update_: `O(log n)`
+      - _Space Complexity_: `O(n)`
 
-    - **Trie**:
-      - **Header**: `None`
-      - A **Tree Data Structure** used mainly to store `strings` and **Efficiently Search** for **Words** or **Prefixes**
-      - Each **Edge** represents a `character`, and a path from the **Root** represents a **Prefix**
-      - Each **Node** can have **Multiple Children**, depending on the **Alphabet Size**
+  - **Trie**
+    - **Header**: `None`
+    - A **Tree Data Structure** used mainly to store `strings` and **Efficiently Search** for **Words** or **Prefixes**
+    - Each **Edge** represents a `character`, and a path from the **Root** represents a **Prefix**
+    - Each **Node** can have **Multiple Children**, depending on the **Alphabet Size**
 
     ```mermaid
     graph TD
@@ -116,12 +116,12 @@
       `L` = **Length** of the **Word**
       `S` = **Total Number** of **Characters Stored**
 
-    - **Minimum Spanning Tree** - `MST`:
-      - **Header**: `None`
-      - A **Tree** that connects all `vertices` of a **Connected**, **Weighted**, **Undirected Graph** with the **Minimum Possible Total Edge Weight** and contains **No Cycles**.
-      - Select **Edges** so that all **Vertices** are connected with the **Minimum Total Cost** without creating **Cycles**
+  - **Minimum Spanning Tree** - `MST`
+    - **Header**: `None`
+    - A **Tree** that connects all `vertices` of a **Connected**, **Weighted**, **Undirected Graph** with the **Minimum Possible Total Edge Weight** and contains **No Cycles**.
+    - Select **Edges** so that all **Vertices** are connected with the **Minimum Total Cost** without creating **Cycles**
 
-      - **Example - Original Weighted Graph**:
+    - **Example - Original Weighted Graph**:
 
       ```mermaid
       graph LR
@@ -130,7 +130,7 @@
       B ---|2| C
       ```
 
-      - **Minimum Spanning Tree**:
+    - **Minimum Spanning Tree**:
 
       ```mermaid
       graph LR
