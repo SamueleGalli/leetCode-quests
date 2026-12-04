@@ -178,8 +178,8 @@
 
 ## Basic Function
 
-|           **FUNCTION**            | **LIBRARY** | **DEFINITION**                                                          |
-| :-------------------------------: | :---------: | :---------------------------------------------------------------------- |
-|  `fill(v.begin(),v.end(),value)`  |   `None`    | Assigns the **Given Value** to every element in the **Specified Range** |
-| `numeric_limits<type>::max/min()` | `<limits>`  | Returns the `maximum/minimum value` representable by the **Type**       |
-|            `v.clear()`            |   `None`    | **Removes** all elements from the `container`                           |
+|           **FUNCTION**            | **LIBRARY** | **DEFINITION**                                                          | **RETURN**  | **COMPLEXITY** |
+| :-------------------------------: | :---------: | :---------------------------------------------------------------------- | :---------: | :------------: |
+|  `fill(v.begin(),v.end(),value)`  |   `None`    | Assigns the **Given Value** to every element in the **Specified Range** |   `void`    |     `O(n)`     |
+| `numeric_limits<type>::max/min()` | `<limits>`  | Returns the `maximum/minimum value` representable by the **Type**       | `same type` |     `O(1)`     |
+|            `v.clear()`            |   `None`    | **Removes** all elements from the `container`                           |   `void`    |     `O(n)`     |

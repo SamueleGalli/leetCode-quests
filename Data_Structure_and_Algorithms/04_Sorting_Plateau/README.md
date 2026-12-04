@@ -111,13 +111,36 @@
 
 ---
 
-|              **FUNCTION**              |  **LIBRARY**  | **DEFINITION**                                                                                        |
-| :------------------------------------: | :-----------: | :---------------------------------------------------------------------------------------------------- |
-|            `reserve(size)`             |    `None`     | Reserve enough **Capacity** for the specified number of elements without changing the **vector Size** |
-|             `sqrt(value)`              |   `<cmath>`   | Calculate the **Square Root** of a `value`                                                            |
-|         `srand(time(nullptr))`         | `<iostream>`  | itialize the **Random Number Generator** using the **Current Time** as the `seed`                     |
-|                `rand()`                | `<iostream>`  | Generate a **Pseudo-Random Number**                                                                   |
-|              `swap(a, b)`              | `<iostream>`  | Exchange the values of two variables                                                                  |
-|    `copy(first, last, destination)`    | `<algorithm>` | Copy **Elements** from a specified **Range** to a **Destination**                                     |
-|   `lower_bound(first, last, value)`    | `<algorithm>` | Return an **Iterator** to the **First Element Greater Than or Equal to Value**                        |
-| `min_element/max_element(first, last)` | `<algorithm>` | Return an **Iterator** to the **Smallest/Larger Element** in the specified range                      |
+|              **FUNCTION**              |  **LIBRARY**  | **DEFINITION**                                                                                        |         **RETURN**          | **COMPLEXITY** |
+| :------------------------------------: | :-----------: | :---------------------------------------------------------------------------------------------------- | :-------------------------: | :------------: |
+|            `v.reserve(size)`             |    `None`     | Reserve enough **Capacity** for the specified number of elements without changing the **vector Size** |           `void`            |    `O(n)*`     |
+|             `sqrt(value)`              |   `<cmath>`   | Calculate the **Square Root** of a `value`                                                            |    `floating-point type`    |    `O(1)*`     |
+|         `srand(time(nullptr))`         | `<iostream>`  | itialize the **Random Number Generator** using the **Current Time** as the `seed`                     |           `void`            |    `O(1)*`     |
+|          `rand() % range + 1`          | `<iostream>`  | Generate a **Pseudo-Random Integer** in the **Range** from `1` to **Range** - Inclusive               |            `int`            |     `O(1)`     |
+|              `swap(a, b)`              | `<iostream>`  | Exchange the values of two variables                                                                  |           `void`            |    `O(1)*`     |
+|    `copy(first, last, destination)`    | `<algorithm>` | Copy **Elements** from a specified **Range** to a **Destination**                                     |           `void`            |     `O(n)`     |
+|   `lower_bound(first, last, value)`    | `<algorithm>` | Return an **Iterator** to the **First Element Greater Than or Equal to Value**                        | `::iterator/const_iterator` |  `O(log n)*`   |
+| `min_element/max_element(first, last)` | `<algorithm>` | Return an **Iterator** to the **Smallest/Larger Element** in the specified range                      | `::iterator/const_iterator` |     `O(n)`     |
+
+- **Note**
+  - `reserve(size)`
+    - `O(n)` when **Reallocation Occurs**, where `n` is the **Current Number Of Elements**
+    - `O(1)` when the **Requested Capacity** is **Already Available**
+  - `sqrt(value)`
+    - `O(1)` is a **Practical Assumption** for **Built-In Numeric Types**
+    - The `C++ standard` does not **Specify** a _formal time complexity_
+  - `srand(time(nullptr))`
+    - `O(1)` is a **Practical Assumption** - the `standard` does not **Guarantee** a _formal complexity_
+  - `swap(a, b)`
+    - `O(1)` for **Ordinary Objects** with `constant-time` move **Operations**
+    - `O(n)` for `arrays` of `n` **Elements**
+  - `lower_bound(first, last, value)`
+    - `O(log n)` _comparisons_
+    - **With Random Access Iterators** - `eg vector`, _total complexity_ is `O(log n)`
+    - **With Forward/Bidirectional Iterators**, `iterator` **Increments** can be `O(n)`
+  - `copy(first, last, destination)`
+    - The **Destination** must have **Enough Space** for the **Copied Elements**
+    - The **Source** and **Destination Ranges** must not **Overlap** in an **Invalid Way**
+  - `rand() % range + 1`
+    - `% range` can introduce **Modulo Bias**, meaning the **Generated Numbers** may **Not** have a **Perfectly Uniform Distribution**
+    - **range** must be **Greater** than **Zero**

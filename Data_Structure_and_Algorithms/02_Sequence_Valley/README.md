@@ -82,13 +82,16 @@
 
 ### Basic Function
 
-|           **FUNCTION**           |  **LIBRARY**  | **DEFINITION**                                                                 |
-| :------------------------------: | :-----------: | :----------------------------------------------------------------------------- |
-|         `isupper(value)`         | `<iostream>`  | Check whether **Value** is an uppercase `character`                            |
-|   `reverse(v.begin(),v.end())`   | `<algorithm>` | **Reverse** the elements in the specified **Range**, modifying it **in place** |
-|   `string(number, character)`    |  `<string>`   | Create a `string` by **Repeating Character** the specified number of **Times** |
-| `find(v.being(),v.end(), value)` | `<algorithm>` | Search for **Value** in the specified **Range**                                |
-|     `s.append(other_string)`     |  `<string>`   | **Append** another `string` to the end of a `string`                           |
-|    `s.substring(pos, lenght)`    |  `<string>`   | Return a **Substring** starting at `pos` with the specified `length`           |
-|      `min/max(num1, num2)`       | `<algorithm>` | Return the `Maximum/Minimum` of the given **Values**                           |
-|        `to_string(value)`        |  `<string>`   | Convert a **Numeric Value** into a `string`                                    |
+|           **FUNCTION**           |  **LIBRARY**  | **DEFINITION**                                                                 |         **RETURN**          | **COMPLEXITY**  |
+| :------------------------------: | :-----------: | :----------------------------------------------------------------------------- | :-------------------------: | :-------------: |
+|         `isupper(value)`         | `<iostream>`  | Check whether **Value** is an uppercase `character`                            |            `int`            |     `O(1)`      |
+|   `reverse(v.begin(),v.end())`   | `<algorithm>` | **Reverse** the elements in the specified **Range**, modifying it **in place** |           `void`            |     `O(n)`      |
+|   `string(number, character)`    |  `<string>`   | Create a `string` by **Repeating Character** the specified number of **Times** |          `string`           |     `O(n)`      |
+| `find(v.being(),v.end(), value)` | `<algorithm>` | Search for **Value** in the specified **Range**                                | `::iterator/const_iterator` |     `O(n)`      |
+|     `s.append(other_string)`     |  `<string>`   | **Append** another `string` to the end of a `string`                           |          `string&`          |                 |
+|     `s.substr(pos, lenght)`      |  `<string>`   | Return a **Substring** starting at `pos` with the specified `length`           |          `string`           |     `O(k)*`     |
+|      `min/max(num1, num2)`       | `<algorithm>` | Return the `Maximum/Minimum` of the given **Values**                           |      `const same type`      |     `O(1)`      |
+|        `to_string(value)`        |  `<string>`   | Convert a **Numeric Value** into a `string`                                    |          `string`           | `Not Specified` |
+
+- **Note**
+  - `k`: represents the **Number Of Characters** in the resulting **Substring**

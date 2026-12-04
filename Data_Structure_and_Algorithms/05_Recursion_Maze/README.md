@@ -39,7 +39,7 @@
     - `insert(value)`: Inserts an **Element** if it does not already exist in the **Set**
     - `erease(value)`: Removes an **Element** from the **Set**
     - `count(value)`: Checks whether an **Element Exists** in the **Set** - returns `1` if it **Exists**, otherwise `0`
-    - `contains(value)`: Checks whether an **Element Exists** in the **Set** - `returns true` if it **Exists**, otherwise `false` - `C++20`.
+    - `contains(value)`: Checks whether an **Element Exists** in the **Set** - `returns true` if it **Exists**, otherwise `false`
     - `find(value)`: **Searches** for an **Element** and returns an **Iterator** to it if **Found**, otherwise `end()`
   - _Time Complexity_:
   - _Average Case_: `O(1)`
@@ -106,8 +106,13 @@
 
 ## Basic Function
 
-|   **FUNCTION**   | **LIBRARY** | **DEFINITION**                                                                               |
-| :--------------: | :---------: | :------------------------------------------------------------------------------------------- |
-| `isalpha(value)` |   `None`    | Checks whether a `character` is an **Alphabetic Letter**                                     |
-| `isdigit(value)` |   `None`    | Checks whether a character is a decimal digit (0-9)                                          |
-| `resize(vector)` | `<vector>`  | Changes the **Number Of Elements** in a `vector`, either **Ddding** or **Removing** elements |
+|     **FUNCTION**     | **LIBRARY** | **DEFINITION**                                                                               | **RETURN** | **COMPLEXITY** |
+| :------------------: | :---------: | :------------------------------------------------------------------------------------------- | :--------: | :------------: |
+|   `isalpha(value)`   |   `None`    | Checks whether a `character` is an **Alphabetic Letter**                                     |   `int`    |     `O(1)`     |
+|   `isdigit(value)`   |   `None`    | Checks whether a `character` is a `decimal` **Digit** `0-9`                                  |   `int`    |     `O(1)`     |
+| `v.resize(new_size)` | `<vector>`  | Changes the **Number Of Elements** in a `vector`, either **Adding** or **Removing** elements |   `void`   |  `O(n + k)*`   |
+
+- **Note**
+  - `resize(vector)`
+    - `n` = current **Vector Size**
+    - `k` = **Number** of **Elements Added** or **Removed**

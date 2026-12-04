@@ -116,15 +116,15 @@ block-beta
 
 ### Basic Function
 
-|        **FUNCTION**        |     **LIBRARY**      | **DEFINITION**                                                                                                              |
-| :------------------------: | :------------------: | :-------------------------------------------------------------------------------------------------------------------------- |
-|       `stoi(value)`        |      `<string>`      | Convert a **String** to a **Integer**                                                                                       |
-|          `size()`          |        `None`        | Returns the number of elements contained in a **Container** or the number of characters in a **String**                     |
-|         `empty()`          |        `None`        | Checks whether a **Container** or **String** has no `elements or characters` and returns `true` if empty, otherwise `false` |
-|        `abs(value)`        | `<iostream> <cmath>` | Return the **Absolute Value** of a number - `<cmath>` for floating-point types                                              |
-|        `v.begin()`         |        `None`        | Return an **Iterator** tp the **First Element**                                                                             |
-|         `v.end()`          |        `None`        | Return an **Iterator** to the position **After** the **Last Element**                                                       |
-| `static_cast<type>(value)` |        `None`        | Explicitly converts a **Value** from one type to **Another**                                                                |
+|        **FUNCTION**        |      **LIBRARY**      | **DEFINITION**                                                                                                              |         **RETURN**          | **COMPLEXITY** |
+| :------------------------: | :-------------------: | :-------------------------------------------------------------------------------------------------------------------------- | :-------------------------: | :------------: |
+|       `stoi(value)`        |      `<string>`       | Convert a **String** to a **Integer**                                                                                       |            `int`            |     `O(n)`     |
+|         `v.size()`         |        `None`         | Returns the number of elements contained in a **Container** or the number of characters in a **String**                     |          `size_t`           |     `O(1)`     |
+|        `v.empty()`         |        `None`         | Checks whether a **Container** or **String** has no `elements or characters` and returns `true` if empty, otherwise `false` |           `bool`            |     `O(1)`     |
+|        `abs(value)`        | `<iostream>, <cmath>` | Return the **Absolute Value** of a `number`                                                                                 |       `same as input`       |     `O(1)`     |
+|        `v.begin()`         |        `None`         | Return an **Iterator** tp the **First Element**                                                                             | `::iterator/const_iterator` |     `O(1)`     |
+|         `v.end()`          |        `None`         | Return an **Iterator** to the position **After** the **Last Element**                                                       | `::iterator/const_iterator` |     `O(1)`     |
+| `static_cast<type>(value)` |        `None`         | Explicitly converts a **Value** from one type to **Another**                                                                |           `type`            |     `O(1)`     |
 
 #### Extra
 

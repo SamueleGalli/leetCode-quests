@@ -37,3 +37,5 @@ I also use **Valgrind** to ensure no leak occure
 ### CODING STYLE
 
 In this **Project**, I mainly use using `namespace std;` for **Convenience**, to avoid repeatedly writing the `std::` _prefix_ and make **Coding Faster**
+
+I also **Prefer Explicit Type Declarations** and have therefore **Avoided Using** `auto` throughout this **Project**
