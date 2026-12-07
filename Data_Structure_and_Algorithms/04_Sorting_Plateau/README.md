@@ -120,7 +120,7 @@
 |              `swap(a, b)`              | `<iostream>`  | Exchange the values of two variables                                                                  |           `void`            |    `O(1)*`     |
 |    `copy(first, last, destination)`    | `<algorithm>` | Copy **Elements** from a specified **Range** to a **Destination**                                     |           `void`            |     `O(n)`     |
 |   `lower_bound(first, last, value)`    | `<algorithm>` | Return an **Iterator** to the **First Element Greater Than or Equal to Value**                        | `::iterator/const_iterator` |  `O(log n)*`   |
-| `min_element/max_element(first, last)` | `<algorithm>` | Return an **Iterator** to the **Smallest/Larger Element** in the specified range                      | `::iterator/const_iterator` |     `O(n)`     |
+| `min_element/max_element(first, last)` | `<algorithm>` | Return an **Iterator** to the **Smallest/Larger Element** in the specified **Range**                      | `::iterator/const_iterator` |     `O(n)`     |
 
 - **Note**
   - `reserve(size)`
