@@ -35,8 +35,6 @@ In this **Section**, I implemented classic **Cache Eviction Policies** using **M
 |        `insert(pos, value)`         | **Inserts** an **Element** before the **Specified Position**                                                                                                  |
 |            `erase(pos)`             | **Removes** the **Element** at the **Specified Position**                                                                                                     |
 | `destList.splice(pos, oldList, it)` | Transfers an **Element** from **Another List** to **This List**, placing it **Before The Specified Position**, **Without Copying** or **Moving** its contents |
-|             `next(it)`              | Returns an `iterator` to the **Next Element**                                                                                                                 |
-|             `prev(it)`              | Returns an `iterator` to the **Previous Element**                                                                                                             |
 
 - _Time Complexity_:
   - _Access_: `O(n)` - Requires **Sequential Traversal** to reach an **Element**
@@ -45,14 +43,13 @@ In this **Section**, I implemented classic **Cache Eviction Policies** using **M
   - _Removal_: `O(1)` - When an `iterator` to the **Element** is **Available**
   - _Front / Back Access_: `O(1)`
   - _Front / Back Insertion and Removal_: `O(1)`
-  - _Iterator Movement `next` / `prev`_: `O(1)`
   - _Single Element Splice_: `O(1)`
 
 ### Useful Emplace Operations
 
 - **Used For**:
-  - See [Maps](../../Data_Structure_and_Algorithms/03_Association_Slope/README.md) for a **Detailed Explanation**
-  - See [Lists](../../Data_Structure_and_Algorithms/03_Association_Slope/README.md) for a **Detailed Explanation**
+  - See [Maps](../../Data_Structure_and_Algorithms/03_Association_Slope/README.md)
+  - See [Lists](../../Data_Structure_and_Algorithms/03_Association_Slope/README.md)
 
 - **Method Description**:
   - `emplace`: **Constructs** an **Element** directly **Inside** the **Container** using the **Provided Arguments**, forwarding them to the **Constructor** of the **Container's Value Type**

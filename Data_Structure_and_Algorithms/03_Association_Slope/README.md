@@ -70,6 +70,7 @@
   - **Common Operations**:
     - `find(key)`: Searches for an **Element** with the specified **Key** - returns an `iterator` to the **Matching Element** if found, otherwise returns `end()`
     - `operator[key]` - `map[key]`: Accesses the **Value** associated with the specified **Key**
+    - `at(key)` - Accesses the **Value** associated with the **Specified Key**; `throws std::out_of_range` if the **Key** does **Not Exist**
     - `count(key)`: Check whether **Key** exists - returns `1` if found, otherwise `0`
     - `size()`: Returns the total number of **key-value pairs** stored in the `map`
     - `empty()`: Returns **True** if the map contains **No Elements**, otherwise **false**
