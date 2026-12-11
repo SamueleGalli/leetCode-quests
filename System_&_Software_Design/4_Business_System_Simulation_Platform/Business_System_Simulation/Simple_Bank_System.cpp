@@ -48,20 +48,46 @@ using namespace std;
 
 class Bank
 {
+    vector<long long> bank_accounts;
+
 public:
     Bank(vector<long long> &balance)
     {
+        bank_accounts = balance;
     }
 
     bool transfer(int account1, int account2, long long money)
     {
+        if (static_cast<size_t>(account1 - 1) < bank_accounts.size() && static_cast<size_t>(account2 - 1) < bank_accounts.size() &&
+            bank_accounts[account1 - 1] >= money)
+        {
+            bank_accounts[account1 - 1] -= money;
+            bank_accounts[account2 - 1] += money;
+            return (true);
+        }
+        return (false);
     }
 
     bool deposit(int account, long long money)
     {
+        if (static_cast<size_t>(account - 1) < bank_accounts.size())
+        {
+            bank_accounts[account - 1] += money;
+            return (true);
+        }
+        return (false);
     }
 
     bool withdraw(int account, long long money)
+    {
+        if (static_cast<size_t>(account - 1) < bank_accounts.size() && bank_accounts[account - 1] >= money)
+        {
+            bank_accounts[account - 1] -= money;
+            return (true);
+        }
+        return (false);
+    }
+    ~Bank()
     {
     }
 };
@@ -76,4 +102,28 @@ public:
 
 int main()
 {
+    vector<long long> bank_money = {10, 100, 20, 50, 30};
+
+    Bank *obj = new Bank(bank_money);
+
+    bool param_1 = obj->withdraw(3, 10);
+    cout << boolalpha << "param_1 = " << param_1 << endl; // return true, account 3 has a balance of $20, so it is valid to withdraw $10.
+                                                          // Account 3 has $20 - $10 = $10.
+
+    bool param_2 = obj->transfer(5, 1, 20);
+    cout << boolalpha << "param_2 = " << param_2 << endl; // return true, account 5 has a balance of $30, so it is valid to transfer $20.
+                                                          // Account 5 has $30 - $20 = $10, and account 1 has $10 + $20 = $30.
+
+    bool param_3 = obj->deposit(5, 20);
+    cout << boolalpha << "param_3 = " << param_3 << endl; // return true, it is valid to deposit $20 to account 5.
+                                                          // Account 5 has $10 + $20 = $30.
+
+    bool param_4 = obj->transfer(3, 4, 15);
+    cout << boolalpha << "param_4 = " << param_4 << endl; // return false, the current balance of account 3 is $10,
+                                                          // so it is invalid to transfer $15 from it.
+
+    bool param_5 = obj->withdraw(10, 50);
+    cout << boolalpha << "param_5 = " << param_5 << endl; // return false, it is invalid because account 10 does not exist.
+
+    delete (obj);
 }
