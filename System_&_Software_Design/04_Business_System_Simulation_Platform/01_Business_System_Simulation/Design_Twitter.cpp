@@ -55,7 +55,7 @@ struct Data
 
 class Twitter
 {
-    unordered_map<int, Data> organizer;
+    unordered_map<int, Data> twitter_data;
     int time = 0;
 
 public:
@@ -65,7 +65,7 @@ public:
 
     void postTweet(int userId, int tweetId)
     {
-        organizer[userId].tweet.push_back({tweetId, time});
+        twitter_data[userId].tweet.push_back({tweetId, time});
         time++;
     }
 
@@ -74,13 +74,13 @@ public:
         priority_queue<tuple<int, size_t, int>> time_list;
         vector<int> all_tweet;
 
-        for (pair<const int, Data> &element : organizer)
+        for (pair<const int, Data> &element : twitter_data)
         {
             int name_user = element.first;
             vector<pair<int, int>> &tweets = element.second.tweet;
-            unordered_set<int>::iterator follower = organizer[userId].follows.find(element.first);
+            unordered_set<int>::iterator follower = twitter_data[userId].follows.find(element.first);
 
-            if (!tweets.empty() && (follower != organizer[userId].follows.end() || userId == name_user))
+            if (!tweets.empty() && (follower != twitter_data[userId].follows.end() || userId == name_user))
                 time_list.push({tweets.back().second, tweets.size() - 1, name_user});
         }
 
@@ -88,7 +88,7 @@ public:
         {
             size_t index = get<1>(time_list.top());
             int user_feed = get<2>(time_list.top());
-            vector<pair<int, int>> &actual_element = organizer[user_feed].tweet;
+            vector<pair<int, int>> &actual_element = twitter_data[user_feed].tweet;
 
             all_tweet.push_back(actual_element[index].first);
             time_list.pop();
@@ -102,17 +102,17 @@ public:
 
     void follow(int followerId, int followeeId)
     {
-        organizer[followerId].follows.insert(followeeId);
+        twitter_data[followerId].follows.insert(followeeId);
     }
 
     void unfollow(int followerId, int followeeId)
     {
-        organizer[followerId].follows.erase(followeeId);
+        twitter_data[followerId].follows.erase(followeeId);
     }
 
     ~Twitter()
     {
-        organizer.clear();
+        twitter_data.clear();
     }
 };
 

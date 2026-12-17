@@ -9,8 +9,8 @@
     - `push_back(value)`: Insert an element at the **End** of the `vector` - _amortized Time Complexity_: `O(1)`
     - `pop_back()`: Remove the **Last Element** of the vector - _Time Complexity_ `O(1)`
     - `insert(v.begin() + pos, value)`: Insert an **Element Before** the **Specified Position** - _Time Complexity_: `O(n)`
-    - `erase(v.begin() + pos)`: Removes the element at a **Specific Position** or a **Interval Of Elements** using `v.erase(v.begin() + start, v.begin() + end)` - _Time Complexity_: `O(n)`
-    - `back()`: Accesses the **Last Element** of the vector - time _complexity_: `O(1)`
+    - `erase(v.begin() + start, v.begin() + end)`: **Removes** elements in the **Half-Open Interval** `[start, end)`, meaning `start` is **Included** and `end` is **Excluded** and **Returns** an `iterator` pointing to the **Element Immediately After** the **Erased** range or `v.end()` if **No Elements Remain** after it - _Time Complexity_: `O(n)`
+  - `back()`: Accesses the **Last Element** of the vector - time _complexity_: `O(1)`
 
 ```mermaid
 block-beta

@@ -66,14 +66,14 @@
 
   //Ascending order
   std::sort(values.begin(), values.end(),
-  [](int a, int b)
+  [](int a, int b) -> bool
   {
       return a < b;
   });
 
   //Descending order
   std::sort(values.begin(), values.end(),
-  [](int a, int b)
+  [](int a, int b) -> bool
   {
       return a > b;
   });
